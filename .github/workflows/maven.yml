@@ -132,7 +132,7 @@ jobs:
       group: deploy-dev
       cancel-in-progress: false
     environment:
-      name: dev
+      name: development
       url: http://${{ vars.DEV_HOST }}:${{ env.APP_PORT }}
     env:
       DEV_HOST: ${{ vars.DEV_HOST }}
