@@ -32,7 +32,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "${APP_PORT:-8094}:8080"
+      - "${APP_PORT:-8069}:8080"
 
 volumes:
   db-data:
