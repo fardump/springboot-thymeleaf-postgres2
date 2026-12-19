@@ -8,14 +8,14 @@ services:
     image: postgres:19-alpine3.24
     restart: unless-stopped
     environment:
-      POSTGRES_DB: student
+      POSTGRES_DB: farkhan_student
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     volumes:
       # PostgreSQL 18+ images keep data under /var/lib/postgresql/<major>/docker
       - db-data:/var/lib/postgresql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d student" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d farkhan_student" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,7 +28,7 @@ services:
         condition: service_healthy
     environment:
       DB_HOST: db
-      DB_NAME: student
+      DB_NAME: farkhan_student
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
